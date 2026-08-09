@@ -8,7 +8,6 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String APP_URL = "https://raw.githubusercontent.com/kerstinschlager/stunning-disco/main/alfano/index.html";
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WebView web = new WebView(this);
@@ -21,10 +20,9 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(true);
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
-        web.loadUrl(APP_URL);
+        web.loadUrl("file:///android_asset/index.html");
     }
     @Override public void onBackPressed() {
-        WebView w=(WebView)findViewById(android.R.id.content);
         super.onBackPressed();
     }
 }
